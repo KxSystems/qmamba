@@ -32,6 +32,11 @@ find_package(yaml-cpp CONFIG REQUIRED)
 find_package(reproc CONFIG REQUIRED)
 find_package(reproc++ CONFIG REQUIRED)
 find_package(Libsolv MODULE REQUIRED)
+if (UNIX)
+   find_library(CURL_LIBRARY NAMES libcurl.a)
+   find_library(PSL_LIBRARY NAMES libpsl.a)
+endif()
+
 
 if (MSVC)
 	set(CMAKE_PREFIX_PATH "${VCPKG_INSTALL}")
@@ -93,6 +98,10 @@ target_link_libraries(${MY_LIBRARY_NAME} PRIVATE
 	${LINK_LIBS})
 set_target_properties(${MY_LIBRARY_NAME} PROPERTIES PREFIX "")
 
+if(UNIX)
+   target_link_libraries(${MY_LIBRARY_NAME} PRIVATE ${CURL_LIBRARY} ${PSL_LIBRARY})
+endif()
+
 # Create the install package
 install(PROGRAMS "${CMAKE_BINARY_DIR}/${MY_LIBRARY_NAME}${CMAKE_SHARED_LIBRARY_SUFFIX}"
        DESTINATION "${CMAKE_INSTALL_PREFIX}/${MY_LIBRARY_NAME}/mod/kx/${MY_LIBRARY_NAME}"
@@ -107,6 +116,12 @@ install(DIRECTORY licenses docs
 
 install(FILES README.md mamba.webp LICENSE
        DESTINATION "${CMAKE_INSTALL_PREFIX}/${MY_LIBRARY_NAME}")
+
+install(FILES conda-clone/README.md
+       DESTINATION "${CMAKE_INSTALL_PREFIX}/${MY_LIBRARY_NAME}/conda-clone")
+
+install(PROGRAMS conda-clone/clone.sh
+       DESTINATION "${CMAKE_INSTALL_PREFIX}/${MY_LIBRARY_NAME}/conda-clone")
 
 install(PROGRAMS ${INSTALL_SCRIPT}
        DESTINATION "${CMAKE_INSTALL_PREFIX}/${MY_LIBRARY_NAME}")
