@@ -1,7 +1,7 @@
 clib:use`.clib
 
 // Options helpers
-root_prefix:clib.qbase[], "/root"
+root_prefix:$[count base:getenv `QMAMBA_ROOT_PREFIX; base; clib.qbase[]], "/root"
 defaults:(enlist `ROOT_PREFIX)!(enlist root_prefix)
 makeOptions:{$[99h = type x; defaults, x; 101h = type x; defaults; `help ~ x; x; '"type"]}
 makeOptionsSpecs:{specs:$[0 = type x; (enlist `SPECS)!enlist x; x]; makeOptions[specs]}
@@ -114,7 +114,7 @@ lib_path_env:$[.z.o like "l*"; `LD_LIBRARY_PATH; .z.o like "m*"; `DYLD_LIBRARY_P
 showStartup:{
     if [not .z.o like "w*";
         -1 "\nPlease exit q then start it with (set an alias):";
-        -1 "\n", (string lib_path_env), "=", root_lib_path, " ", clib.qbase[], "/bin/q\n";
+        -1 "\n", $[count base:getenv `QMAMBA_ROOT_PREFIX; "QMAMBA_ROOT_PREFIX=", base, " "; ""], (string lib_path_env), "=", root_lib_path, " ", clib.qbase[], "/bin/q\n";
         ];
     }
 initialiseRoot:{

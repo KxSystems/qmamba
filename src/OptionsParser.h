@@ -107,8 +107,12 @@ private:
           for (J j = 0; j < value->n; ++j)
             stringlist_options[key].first.push_back(kS(value)[j]);
         } else {
-          for (J j = 0; j < value->n; ++j)
-            stringlist_options[key].first.push_back(GetKdbString(kK(value)[j]));
+          for (J j = 0; j < value->n; ++j) {
+            K value_j = kK(value)[j];
+            if (!IsKdbString(value_j))
+              throw InvalidOption(("Stringlist option '" + key + "', list item not -11|10h").c_str());
+            stringlist_options[key].first.push_back(GetKdbString(value_j));
+          }
         }
         break;
       case 101:

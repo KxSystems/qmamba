@@ -25,7 +25,9 @@ A few concepts are extensively used in the subsequent documentation.  If you hav
    q)qmamba:use `kx.qmamba
    ```
 
-2. On first use qmamba will create the root prefix (called [base](docs/concepts.md#baseenvironment)) inside the kdb-x installation, install some basic packages into it and tell you how to start q such that it picks these up:
+2. On first use qmamba will create the root prefix (called [base](concepts.md#base-environment)), install some basic packages into it and tell you how to start q such that it picks these up.  Doing this maximises compatibility with other conda packages, including the kdb-x modules.
+
+   By default the root prefix is placed inside the kdb-x installation but this is [configurable](configuration-options.md#qmamba_root_prefix).
 
    ```
    q)qmamba:use `kx.qmamba
@@ -42,9 +44,9 @@ A few concepts are extensively used in the subsequent documentation.  If you hav
    LD_LIBRARY_PATH=/home/neal/qx/root/lib /home/neal/qx/bin/q
    ```
 
-   Doing this maximises compatibility with other conda packages, including the kdb-x modules.
-
-   It is recommended that you setup an alias for this q startup command but should you forget and load qmamba, it will detect this and warn you.
+   It is recommended that you setup an alias for this q startup command (or use a script to start q which sets the environment variables before starting q), but should you forget and load qmamba without `$LD_LIBRARY_PATH` being correctly set, it will detect this and warn you.
+   
+   :warning: Changing the `$LD_LIBRARY_PATH` globally instead (using `export`, setting it in your `.bashrc`, etc.) is not advised since everything (not just q) would then pick up the conda libraries over the system libraries, which may cause issues with some system binaries.
 
 
 
@@ -94,7 +96,7 @@ A few concepts are extensively used in the subsequent documentation.  If you hav
      base          /home/neal/qx/root
      test  *       /home/neal/qx/root/envs/test
    q).Q.m.SP
-   "/home/neal/qx/root/envs/test/q/mod"
+   "/home/neal/qx/root/envs/test/lib/q/mod"
    "/home/neal/qx/mod"
    ```
 

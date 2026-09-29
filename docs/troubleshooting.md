@@ -14,9 +14,17 @@ q)arrow:use `kx.arrow
   [10] /root/qx/root/envs/arrow/q/mod/kx/arrow/init.q:2: clib:$[5<=.z.K;use`.clib;(`arrowkdb 2:(`kexport;1))[]]
 ```
 
-Are you setting `LD_LIBRARY_PATH` as required when starting q?  Run `qmamba.showStartup[]` to display the message again.
+Are you setting `LD_LIBRARY_PATH` [as required when starting q](configuration-options.md#ld_library_path)?  Run `qmamba.showStartup[]` to display the message again.
 
 If the problem persists you may need to [reinitialise the base environment](reference.md#initialiseroot).  By using the latest conda versions of these base packages, it maximises their compatibility with other conda packages, including the kdb-x modules.
+
+
+
+## 'filesystem error: last_write_time: Permission denied [.../root/conda-meta/history]
+
+In order to make changes to an environment, mamba requires write access to the root prefix.
+
+By default the root prefix is placed inside the kdb-x installation (it uses `<path to q binary>/../root`) but this can be [configured by setting the environment variable](configuration-options.md#qmamba_root_prefix) `$QMAMBA_ROOT_PREFIX` (for example if the kdb-x installation is shared by multiple users from a read only location).
 
 
 

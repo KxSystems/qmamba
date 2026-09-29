@@ -58,10 +58,11 @@ The complete set of documentation is split over over several pages for ease of r
 * [Getting started](docs/getting-started.md) with a tour of the basic functionality
 * [Learning more](docs/learning-more.md)  about qmamba and how to use it
 * [Function reference](docs/reference.md) including options, shortcuts and a simple example for each API
+* [Configuration options](docs/configuration-options.md) which can be used to change some of the defaults which qmamba uses
+* [Common usage patterns](docs/common-usage-patterns.md) such cloning an environment
+* [Use in airgapped environment](docs/use-in-airgapped-environment.md) including how to create a local conda channel with cloned packages
+* [Mamba and Conda](docs/mamba-and-conda.md) provides more detailed information on these, and how they are used by qmamba
 * [Troubleshooting](docs/troubleshooting.md) issues
-* [Further information](docs/further-information.md) and advanced topics
-
-
 
 ## Status
 

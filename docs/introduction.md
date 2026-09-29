@@ -8,6 +8,7 @@ qmamba provides a [rich set of APIs](reference.md) to:
 
 * search for packages
 * install and manage packages
+* create and manage environments
 
 The qmamba APIs are mirrors of the mamba CLI commands so if you have experience using `micromamba` or `miniconda` then they should already be familiar.  But the basic APIs such as `search`, `install`, `list`, etc., are common to pretty much all package managers so anyone who has used `apt`, `yum`, `brew`, `vcpkg`, etc., can get quickly started.
 
