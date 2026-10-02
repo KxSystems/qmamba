@@ -16,9 +16,9 @@ It also supports having multiple independent environments into which packages ar
 
 It is recommended that qmamba is installed using one of the release packages.
 
-### Requirements
-
-- kdb+ ≥ 5.0 64-bit (currently only linux is supported but macOS and Windows are planned)
+### Requirements\
+- Linux or macOS (Windows support is planned)
+- kdb+ ≥ 5.0 64-bit
 
 ### Installing a release using a package
 
@@ -34,7 +34,10 @@ It is recommended that qmamba is installed using one of the release packages.
    ## Windows
    install.bat <path to kdb-x installation>
    ```
-
+4. On macOS you may need to clear Apple’s quarantine attribute from the `.so`, e.g.
+   ```bash
+   xattr -d com.apple.quarantine ~/.kx/mod/kx/qmamba/clib.ma64.so
+   ```
 
 ### Installing a release by building from source
 
@@ -62,7 +65,9 @@ The complete set of documentation is split over over several pages for ease of r
 * [Common usage patterns](docs/common-usage-patterns.md) such cloning an environment
 * [Use in airgapped environment](docs/use-in-airgapped-environment.md) including how to create a local conda channel with cloned packages
 * [Mamba and Conda](docs/mamba-and-conda.md) provides more detailed information on these, and how they are used by qmamba
-* [Troubleshooting](docs/troubleshooting.md) issues
+* [Troubleshooting guide](docs/troubleshooting.md) for identifying and resolving common issues
+
+
 
 ## Status
 

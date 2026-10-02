@@ -1,5 +1,5 @@
 if(NOT CMAKE_BUILD_TYPE)
-	set(CMAKE_BUILD_TYPE Release)
+   set(CMAKE_BUILD_TYPE Release)
 endif()
 
 cmake_minimum_required(VERSION 3.16)
@@ -11,7 +11,7 @@ set_property(TARGET ${MY_LIBRARY_NAME} PROPERTY CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
-	
+
 set(MY_LIBRARY_NAME qmamba)
 file(GLOB SRC_FILES src/*.cpp)
 set_source_files_properties(${SRC_FILES} PROPERTIES LANGUAGE CXX)
@@ -37,19 +37,18 @@ if (UNIX)
    find_library(PSL_LIBRARY NAMES libpsl.a)
 endif()
 
-
 if (MSVC)
-	set(CMAKE_PREFIX_PATH "${VCPKG_INSTALL}")
-	
-	find_package(CURL CONFIG REQUIRED)
-			
-	add_compile_definitions(
-		_CRT_SECURE_NO_WARNINGS
-		NOMINMAX
-		LIBARCHIVE_STATIC
-		CURL_STATICLIB
-		YAML_CPP_STATIC
-		)
+   set(CMAKE_PREFIX_PATH "${VCPKG_INSTALL}")
+
+   find_package(CURL CONFIG REQUIRED)
+
+   add_compile_definitions(
+      _CRT_SECURE_NO_WARNINGS
+      NOMINMAX
+      LIBARCHIVE_STATIC
+      CURL_STATICLIB
+      YAML_CPP_STATIC
+      )
 endif ()
 
 set(CMAKE_PREFIX_PATH "${LIBMAMBA_INSTALL}")
@@ -70,32 +69,53 @@ if (MSVC)
 else()
     set(INSTALL_SCRIPT "install.sh")
     set(LINK_LIBS "")
-    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wno-strict-aliasing -fvisibility=hidden -Wl,--exclude-libs,ALL")
-    set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Wno-strict-aliasing -fvisibility=hidden -Wl,--exclude-libs,ALL")
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wno-strict-aliasing -fvisibility=hidden")
+    set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Wno-strict-aliasing -fvisibility=hidden")
+    if (NOT APPLE)
+        set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wl,--exclude-libs,ALL")
+        set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Wl,--exclude-libs,ALL")
+    endif()
 endif()
-    
-add_library(${MY_LIBRARY_NAME} SHARED ${SRC_FILES})
+
+add_library(${MY_LIBRARY_NAME} MODULE ${SRC_FILES})
+
+if(APPLE AND CMAKE_OSX_ARCHITECTURES)
+   set(TARGET_ARCH "${CMAKE_OSX_ARCHITECTURES}")
+else()
+   set(TARGET_ARCH "${CMAKE_SYSTEM_PROCESSOR}")
+endif()
+string(TOLOWER "${TARGET_ARCH}" TARGET_ARCH)
+if(TARGET_ARCH MATCHES "^(arm64|aarch64)$")
+   set(IS_ARM64 TRUE)
+else()
+   set(IS_ARM64 FALSE)
+endif()
 
 IF(APPLE)
    set_target_properties(${MY_LIBRARY_NAME} PROPERTIES LINK_FLAGS "-undefined dynamic_lookup")
-   set_target_properties(${MY_LIBRARY_NAME} PROPERTIES SUFFIX .so)
-   set(CMAKE_SHARED_LIBRARY_SUFFIX ".dylib")
-   set(OS_TARGET ".mi64")
+   target_link_options(${MY_LIBRARY_NAME} PRIVATE -nostdlib++ "-Wl,-exported_symbols_list,${CMAKE_CURRENT_SOURCE_DIR}/exports.txt")
+   if(IS_ARM64)
+      set(OS_TARGET ".ma64")
+   else()
+      set(OS_TARGET ".mi64")
+   endif()
 elseif(WIN32)
-   set(CMAKE_SHARED_LIBRARY_SUFFIX ".dll")
    set(OS_TARGET ".wi64")
 else()
    set(LINK_LIBS "-static-libgcc -static-libstdc++")
-   set(CMAKE_SHARED_LIBRARY_SUFFIX ".so")
-   set(OS_TARGET ".li64")
+   if(IS_ARM64)
+      set(OS_TARGET ".la64")
+   else()
+      set(OS_TARGET ".li64")
+   endif()
 endif()
 
 target_link_libraries(${MY_LIBRARY_NAME} PRIVATE 
-	Threads::Threads
-	reproc
-	reproc++
-	mamba::libmamba-static
-	${LINK_LIBS})
+   Threads::Threads
+   reproc
+   reproc++
+   mamba::libmamba-static
+   ${LINK_LIBS})
 set_target_properties(${MY_LIBRARY_NAME} PROPERTIES PREFIX "")
 
 if(UNIX)
@@ -103,9 +123,9 @@ if(UNIX)
 endif()
 
 # Create the install package
-install(PROGRAMS "${CMAKE_BINARY_DIR}/${MY_LIBRARY_NAME}${CMAKE_SHARED_LIBRARY_SUFFIX}"
+install(PROGRAMS "${CMAKE_BINARY_DIR}/${MY_LIBRARY_NAME}${CMAKE_SHARED_MODULE_SUFFIX}"
        DESTINATION "${CMAKE_INSTALL_PREFIX}/${MY_LIBRARY_NAME}/mod/kx/${MY_LIBRARY_NAME}"
-       RENAME "clib${OS_TARGET}${CMAKE_SHARED_LIBRARY_SUFFIX}")
+       RENAME "clib${OS_TARGET}${CMAKE_SHARED_MODULE_SUFFIX}")
 
 install(FILES "q/${MY_LIBRARY_NAME}.q"
        DESTINATION "${CMAKE_INSTALL_PREFIX}/${MY_LIBRARY_NAME}/mod/kx/${MY_LIBRARY_NAME}"

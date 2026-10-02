@@ -27,6 +27,10 @@
 #include <stdlib.h>
 #endif
 
+#ifdef __APPLE__
+#include <mach-o/dyld.h>
+#endif
+
 #include "UMambaAuth.h"
 #include "UMambaEnv.h"
 
@@ -520,22 +524,37 @@ K qbase(K unused)
   std::string exepath;
   exepath.resize(1024);
 
-#ifdef _WIN32
+#if defined(_WIN32)
   GetModuleFileName(NULL, &exepath.at(0), (int)exepath.size());
   auto sep = exepath.find_last_of('\\');
   if (sep != std::string::npos) {
     exepath.resize(sep);
     sep = exepath.find_last_of('\\');
   }
-#else
+#elif defined(__APPLE__)
+  uint32_t size = 0;
+  _NSGetExecutablePath(nullptr, &size);
+  std::string exelink(size, '\0');
+  if (_NSGetExecutablePath(&exelink.at(0), &size) != 0) {
+    return krr((S)"Failed to get q executable path.");
+  }
+  if (!realpath(exelink.c_str(), &exepath.at(0))) {
+    return krr((S)"Failed to resolve q executable path.");
+  }
+#elif defined(__linux__)
   std::string exelink = "/proc/" + std::to_string(getpid()) + "/exe";
   readlink(exelink.c_str(), &exepath.at(0), exepath.size());
+#else
+  return krr((S)"Unknown OS, only Linux, macOS and Windows are supported");
+#endif
+#ifndef _WIN32
+  
   auto sep = exepath.find_last_of('/');
   if (sep != std::string::npos) {
     exepath.resize(sep);
     sep = exepath.find_last_of('/');
   }
-#endif // _WIN32
+#endif
 
   if (sep != std::string::npos)
     exepath.resize(sep);

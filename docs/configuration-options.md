@@ -6,21 +6,27 @@
 
 A number of environment variables can be set when starting q which control how qmamba integrates with conda.
 
-### LD_LIBRARY_PATH
+### `LD_LIBRARY_PATH` / `DYLD_LIBRARY_PATH`
 
 On first use qmamba will create the root prefix (called [base](concepts.md#base-environment)), and install some basic packages into it.  When starting q subsequently the libraries provided by these basic packages need to be picked up in preference to any system versions. Doing this maximises compatibility with other conda packages, including the kdb-x modules.
 
-This is done be setting `$LD_LIBRARY_PATH` to this root prefix when starting q:
+This is done be setting `$LD_LIBRARY_PATH` on Linux to this root prefix when starting q:
 
 ```bash
 LD_LIBRARY_PATH=/home/neal/qx/root/lib /home/neal/qx/bin/q
 ```
 
-It is recommended that you setup an alias for this q startup command (or use a script to start q which sets the environment variables before starting q), but should you forget and load qmamba without `$LD_LIBRARY_PATH` being correctly set, it will detect this and warn you.
+Similarly on macOS, this done by setting `DYLD_LIBRARY_PATH` to the root prefix when starting q:
 
-:warning: Changing the `$LD_LIBRARY_PATH` globally instead (using `export`, setting it in your `.bashrc`, etc.) is not advised since everything (not just q) would then pick up the conda libraries over the system libraries, which may cause issues with some system binaries.
+```bash
+DYLD_LIBRARY_PATH=/home/neal/qx/root/lib /home/neal/qx/bin/q
+```
 
-### QMAMBA_ROOT_PREFIX
+It is recommended that you setup an alias for this q startup command (or use a script to start q which sets the environment variables before starting q), but should you forget and load qmamba without `$LD_LIBRARY_PATH`/`DYLD_LIBRARY_PATH` being correctly set, it will detect this and warn you.
+
+:warning: Changing the `$LD_LIBRARY_PATH`/`DYLD_LIBRARY_PATH` globally instead (using `export`, setting it in your `.bashrc`, etc.) is not advised since everything (not just q) would then pick up the conda libraries over the system libraries, which may cause issues with some system binaries.
+
+### `QMAMBA_ROOT_PREFIX`
 
 By default qmamba locates your root prefix (under which your environments are stored) inside the kdb-x installation, using `<path to q binary>/../root`.
 
@@ -45,7 +51,7 @@ LD_LIBRARY_PATH=/home/neal/qmamba_root/lib QMAMBA_ROOT_PREFIX=/home/neal/qmamba_
 
 Again, this should be aliased and the qmamba help will display the exact startup command to use (specifying how to to set both `LD_LIBRARY_PATH` and `QMAMBA_ROOT_PREFIX`).
 
-### QMAMBA_INIT_CHANNEL
+### `QMAMBA_INIT_CHANNEL`
 
 As part of the initialisation process which sets up the root prefix, qmamba installs some basic packages into it and by default these packages are sourced from the `conda-forge` channel.
 

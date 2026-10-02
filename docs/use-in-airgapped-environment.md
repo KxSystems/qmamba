@@ -21,7 +21,10 @@ In these cases, the existing processes can be employed to request that the requi
 
 ## Setting up a local channel
 
-Where an internal channel is not available one can be set to host the kdb-x modules (and their dependencies) by cloning the required conda packages.  An example [clone.sh](../conda-clone/clone.sh) script has been provided which demonstrates how this can be done.
+Where an internal channel is not available one can be set to host the kdb-x modules (and their dependencies) by cloning the required conda packages.  An example [clone.sh](../conda-clone/clone.sh) script has been provided which demonstrates how this can be done. 
+
+> [!IMPORTANT]
+> The `clone.sh` script currently only works on Linux.
 
 The `clone.sh` script should be run on a machine which is not airgapped and downloads the requested modules from the `kx` channel along with the required dependencies from `conda-forge` to a local directory.  It also downloads the basic packages from `conda-forge` which are required when qmamba is first run to create the root prefix.  This local directory is then indexed to create a self-contained conda channel (i.e. it provides both the modules and their dependencies so the modules can be installed entirely from this channel without requiring any other channels).
 

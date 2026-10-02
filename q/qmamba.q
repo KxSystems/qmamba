@@ -105,9 +105,9 @@ activate:{
 deactivate:{activate["base"]} // Activate/deactivate could use a stack?
 
 // Initialisation
-common_packages:("libgcc"; "libstdcxx")                 // used by a lot of things
-compatibility_packages:("openssl"; "libcurl"; "curl")   // kdb loads libssl on startup, curl is tied to the libssl version
-module_packages:enlist "libxml2 < 2.14"                 // used by kurl and objstor
+common_packages:$[.z.o like "l*";("libgcc"; "libstdcxx");.z.o like "m*";enlist "libcxx";()]   // used by a lot of things
+compatibility_packages:("openssl"; "libcurl"; "curl")               // kdb loads libssl on startup, curl is tied to the libssl version
+module_packages:$[not .z.o like "m*";enlist "libxml2 < 2.14";()]    // used by kurl and objstor
 root_packages:common_packages, compatibility_packages, module_packages
 root_lib_path:root_prefix, "/lib"
 lib_path_env:$[.z.o like "l*"; `LD_LIBRARY_PATH; .z.o like "m*"; `DYLD_LIBRARY_PATH; .z.o like "w*"; `PATH; '"Unknown architecture"]

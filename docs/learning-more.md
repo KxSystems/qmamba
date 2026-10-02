@@ -113,6 +113,6 @@ Further information is also available on a number of topics:
 1. [Configuration options](configuration-options.md) which can be used to change some of the defaults which qmamba uses
 2. [Common usage patterns](common-usage-patterns.md) such as cloning an environment
 3. [Use in airgapped environment](use-in-airgapped-environment.md) including how to create a local conda channel with cloned packages
-4. If you want to learn more about mamba and conda, and how they are used by qmamba, this information is provided on the [Mamba and Conda](mamba-and-conda.md) page.
+4. [Mamba and Conda](docs/mamba-and-conda.md) provides more detailed information on these, and how they are used by qmamba
 
 If you encounter an unexpected issue then you should consult the [troubleshooting guide](./troubleshooting.md) for suggestions on how to identify the cause and possible remedies.

@@ -24,20 +24,20 @@ dependencies:
   - reproc-cpp-static >=14.2.4.post0
   - libcurl >=8.4.0
   - libcurl-static >=8.4.0
-  - sel(linux): libpsl-static   # latest libcurl.a requires libpsl
+  - libpsl-static
   - libmsgpack-c-static
   - xz-static
   - libssh2-static
   # As of libarchive 3.8, builds of libarchive for different licenses
   # are available. We use the LGPL version here.
-  - sel(linux): libarchive-minimal-static>=3.8 lgpl_*
-  - sel(linux): krb5-static
-  - sel(linux): openssl
-  - sel(linux): libopenssl-static
-  - sel(linux): zstd-static
+  - sel(unix): libarchive-minimal-static>=3.8 lgpl_*
+  - sel(unix): krb5-static
+  - sel(unix): openssl
+  - sel(unix): libopenssl-static
+  - sel(unix): zstd-static
   - zlib
-  - sel(linux): libnghttp2-static
-  - sel(linux): lz4-c-static
+  - sel(unix): libnghttp2-static
+  - sel(unix): lz4-c-static
   # libmamba test dependencies
   - catch2
   # micromamba dependencies

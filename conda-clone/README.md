@@ -5,7 +5,8 @@ Creating a mirror of a single channel is therefore relatively trivial, you simpl
 
 The problem is any dependencies. These are not hosted on the `kx` channel but are sourced from `conda-forge`.  So although the mirrored channel would remove the need to access `anaconda.org/channels/kx`, to actually install these modules you would still need to access `anaconda.org/channels/conda-forge`.
 
-
+> [!IMPORTANT]
+> The `clone.sh` script currently only works on Linux.
 
 ## Possible solutions
 

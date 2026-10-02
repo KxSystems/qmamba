@@ -24,7 +24,8 @@ The list of qmamba APIs is:
 | [`auth.logout`](#authlogout)               | Delete login information for a specific host            |
 | [`clean`](#clean)                          | Clean package cache                                     |
 | [`info`](#info)                            | Information about qmamba                                |
-| [initialiseRoot](#initialiseroot)          | Initialise the root prefix                              |
+| [`initialiseRoot`](#initialiseroot)        | Initialise the root prefix                              |
+| [`showStartup`](#showstartup)              | Display the q startup command                           |
 
 
 
@@ -1071,7 +1072,7 @@ q)qmamba.info[]
 *Initialise the root prefix*
 
 ```
-q)qmamba.initialiseRoot[]
+qmamba.initialiseRoot[]
 ```
 
 Installs the latest versions of the basic packages into the root prefix.
@@ -1081,6 +1082,26 @@ q)qmamba.initialiseRoot[]
 
 Installing libgcc, libstdcxx, openssl, libcurl, curl, libxml2 < 2.14 from conda-forge into root prefix "/home/neal/qx/root"...
 Done
+
+Please exit q then start it with (set an alias):
+
+LD_LIBRARY_PATH=/home/neal/qx/root/lib /home/neal/qx/bin/q
+```
+
+
+
+## `showStartup`
+
+*Display the q startup command*
+
+```
+qmamba.showStartup[]
+```
+
+Shows how to start q such that it picks up the basic packages from the root prefix.
+
+```
+q)qmamba.showStartup[]
 
 Please exit q then start it with (set an alias):
 

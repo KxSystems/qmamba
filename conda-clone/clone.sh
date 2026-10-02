@@ -5,6 +5,10 @@
 # please see the accompanying document `README.md`                            #
 ###############################################################################
 
+if [ "$(uname -s )" != "Linux" ]; then
+  echo "This script currently only supports Linux"
+  exit 1
+fi
 
 if [ $# -eq 0 ]; then
   echo "Usage:"
